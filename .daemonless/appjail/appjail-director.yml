@@ -1,0 +1,23 @@
+options:
+  - virtualnet: ':<random> default'
+  - nat:
+services:
+  postgres:
+    options:
+      - container: 'args:--pull'
+      - template: !ENV '${PWD}/template.conf'
+    oci:
+      user: root
+      environment:
+        - PUID: !ENV '${PUID}'
+        - PGID: !ENV '${PGID}'
+        - UMASK: !ENV '${UMASK}'
+        - POSTGRES_PASSWORD: !ENV '${POSTGRES_PASSWORD}'
+        - POSTGRES_USER: !ENV '${POSTGRES_USER}'
+        - POSTGRES_DB: !ENV '${POSTGRES_DB}'
+        - POSTGRES_HOST_AUTH_METHOD: !ENV '${POSTGRES_HOST_AUTH_METHOD}'
+    volumes:
+      - postgres_data: /var/db/postgres
+volumes:
+  postgres_data:
+    device: !ENV '${POSTGRES_DATA}'

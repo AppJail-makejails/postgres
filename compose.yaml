@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: ghcr.io/appjail-makejails/postgres:15.1-19
+    restart: unless-stopped
+    ports:
+      - 5432:5432/tcp
+    volumes:
+      - /containers/postgres/var_db_postgres:/var/db/postgres
+    environment:
+      POSTGRES_DB: ""
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_PASSWORD: ""
+      POSTGRES_USER: postgres
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: PostgreSQL
+  description: PostgreSQL is a powerful, open source object-relational database system that uses and extends the SQL language combined with many features that safely store and scale the most complicated data workloads. The origins of PostgreSQL date back to 1986 as part of the POSTGRES project at the University of California at Berkeley and has more than 35 years of active development on the core platform. PostgreSQL has earned a strong reputation for its proven architecture, reliability, data integrity, robust feature set, extensibility, and the dedication of the open source community behind the software to consistently deliver performant and innovative solutions. PostgreSQL runs on all major operating systems, has been ACID-compliant since 2001, and has powerful add-ons such as the popular PostGIS geospatial database extender. It is no surprise that PostgreSQL has become the open source relational database of choice for many people and organisations.
+  category: Databases
+  upstream_url: https://www.postgresql.org/
+  web_url: https://www.postgresql.org/
+  appjail: true
+  docs:
+    ports:
+      "5432": Web UI
+    volumes:
+      /var/db/postgres:
+        desc: PostgreSQL data directory
+        level: primary
+    env:
+      POSTGRES_DB:
+        desc: Default database name (defaults to POSTGRES_USER)
+        level: options
+        optional: true
+      POSTGRES_HOST_AUTH_METHOD:
+        desc: Host authentication method (scram-sha-256 recommended; trust allows passwordless connections)
+        type: choice
+        level: advanced
+        options:
+          - scram-sha-256
+          - md5
+          - trust
+      POSTGRES_PASSWORD:
+        desc: Superuser password (generated if left empty)
+        type: secret
+        level: primary
+      POSTGRES_USER:
+        desc: Superuser name
+        level: primary
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced
