@@ -42,7 +42,7 @@ x-daemonless:
           - md5
           - trust
       POSTGRES_PASSWORD:
-        desc: Superuser password (generated if left empty)
+        desc: Superuser password, used by initdb only on an empty data directory
         type: secret
         level: primary
       POSTGRES_USER:

@@ -267,7 +267,7 @@ The `-o fstab="/my/own/datadir /var/db/postgres"` part of the command mounts the
 
 * `POSTGRES_DB` (optional): Default database name (defaults to POSTGRES_USER)
 * `POSTGRES_HOST_AUTH_METHOD` (default: `scram-sha-256`): Host authentication method (scram-sha-256 recommended; trust allows passwordless connections)
-* `POSTGRES_PASSWORD` (mandatory): Superuser password (generated if left empty)
+* `POSTGRES_PASSWORD` (mandatory): Superuser password, used by initdb only on an empty data directory
 * `POSTGRES_USER` (default: `postgres`): Superuser name
 * `PGID` (default: `1000`): Equivalent to `PUID` but for the Process Group ID.
 * `PUID` (default: `1000`): Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
