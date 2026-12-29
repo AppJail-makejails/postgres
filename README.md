@@ -253,7 +253,7 @@ If there is no database when `postgres` starts in a container, then `postgres` w
         -o template=template.conf \
         -o fstab="/my/own/datadir /var/db/postgres" \
         -e POSTGRES_PASSWORD=mysecretpassword \
-        ghcr.io/appjail-makejails/postgres:15.1-14 some-postgres
+        ghcr.io/appjail-makejails/postgres:15.2-14 some-postgres
 	```
 
 The `-o fstab="/my/own/datadir /var/db/postgres"` part of the command mounts the `/my/own/datadir` directory from the underlying host system as `/var/db/postgres` inside the container, where PostgreSQL by default will write its data files.
@@ -284,47 +284,47 @@ The `-o fstab="/my/own/datadir /var/db/postgres"` part of the command mounts the
 ```yaml
 build:
   variants:
-    - tag: 15.1-14
+    - tag: 15.2-14
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         POSTGRESVER: "14"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-15
+    - tag: 15.2-15
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         POSTGRESVER: "15"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-16
+    - tag: 15.2-16
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         POSTGRESVER: "16"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-17
+    - tag: 15.2-17
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         POSTGRESVER: "17"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-18
+    - tag: 15.2-18
       containerfile: Containerfile
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         POSTGRESVER: "18"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-19
+    - tag: 15.2-19
       containerfile: Containerfile
       aliases: ["latest"]
       default: true
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         POSTGRESVER: "19"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]

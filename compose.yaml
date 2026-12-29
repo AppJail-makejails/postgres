@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: ghcr.io/appjail-makejails/postgres:15.1-19
+    image: ghcr.io/appjail-makejails/postgres:15.2-19
     restart: unless-stopped
     ports:
       - 5432:5432/tcp
